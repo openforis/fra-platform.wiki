@@ -21,7 +21,7 @@ To restore a copy from backup, the backup is expected to be located in root of t
 ```
 dropdb frap-dev --user frap
 createdb --owner=frap --username=frap frap-dev 
-pg_restore --no-owner --clean --if-exists --verbose -U frap -d frap-dev /backup'
+pg_restore --no-owner --clean --if-exists --verbose -U frap -d frap-dev /backup
 ```
 
 ### Creating and using snapshot to quickly reset DB
