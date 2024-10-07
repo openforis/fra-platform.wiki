@@ -19,9 +19,15 @@ To restore a copy from backup, the backup is expected to be located in root of t
 
 
 ```
-dropdb frap-dev --user frap
+dropdb -f frap-dev --user frap
 createdb --owner=frap --username=frap frap-dev 
 pg_restore --no-owner --clean --if-exists --verbose -U frap -d frap-dev /backup
+```
+
+### Redis cache
+After restoring a local database, it is required to update the redis cache. run the following command:
+```
+ts-node ts-node src/tools/generateCache/index.ts
 ```
 
 ### Creating and using snapshot to quickly reset DB
@@ -43,4 +49,11 @@ To restore the snapshot, simply drop the db and switch the params:
 docker exec -it fra-db bash
 dropdb frap-dev -U frap
 time createdb -U frap -T snapshot frap-dev
+```
+
+### Script Helpers
+There's an intellij/webstorm run configuration available:
+`db:backup-import`. it is a shell script running the following command:
+```
+(cd src/tools/db/importBackup && ./exec.sh) && ts-node src/tools/generateCache/index.ts
 ```
