@@ -8,3 +8,6 @@
 8. Commit as you normally would using `git commit -m ".."` or using editor
 9. `gh stack submit`
 10. `gh stack view` <--- shows the stack
+
+
+11. Finally, manually open the `development <- feature` main PR if it doesn't already exist
