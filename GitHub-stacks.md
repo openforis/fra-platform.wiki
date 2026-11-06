@@ -11,3 +11,17 @@
 
 
 11. Finally, manually open the `development <- feature` main PR if it doesn't already exist
+
+
+---
+
+Commands above:
+```
+gh extension install github/gh-stack
+gh stack init --base 1234-feature 1234-feature-part-1
+git commit -m ".."
+gh stack submit
+gh stack add 1234-feature-part-2
+gh stack view
+gh pr create --draft --base development --head 1234-feature --title "1234 - Feature" --body ""
+```
